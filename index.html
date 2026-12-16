@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoReto Perú: aprende a separar residuos jugando.">
+  <title>EcoReto Perú | ¡Separa y suma!</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="EcoReto Perú, inicio"><span class="brand-icon">♻</span> EcoReto <b>Perú</b></a>
+    <nav><a href="#como-jugar">Cómo jugar</a><a href="#aprende">Aprende</a><a href="#juego">Jugar</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">UN RETO POR UN PERÚ MÁS LIMPIO</p>
+        <h1>¡Dale una segunda vida<br><span>a tus residuos!</span></h1>
+        <p>Conviértete en guardián del planeta. Clasifica residuos cotidianos y descubre cómo separar correctamente en casa, el cole y tu comunidad.</p>
+        <a class="primary-link" href="#juego">Empezar a jugar <span>→</span></a>
+        <div class="hero-stats"><div><strong>4</strong><small>contenedores</small></div><div><strong>12</strong><small>retos</small></div><div><strong>100%</strong><small>aprendizaje</small></div></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración de reciclaje"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="recycle-symbol">♻</div><div class="plant plant-one">🌱</div><div class="plant plant-two">🌿</div><div class="floating f1">🥫</div><div class="floating f2">🍌</div><div class="floating f3">🧴</div></div>
+    </section>
+
+    <section class="section how" id="como-jugar">
+      <div class="section-heading"><p class="eyebrow">ES MUY FÁCIL</p><h2>¿Cómo se juega?</h2><p>Lee el residuo y elige el contenedor correcto. ¡Cada acierto suma puntos!</p></div>
+      <div class="steps">
+        <article class="step"><span>01</span><div class="step-icon">👀</div><h3>Observa</h3><p>Lee el residuo que aparece en pantalla.</p></article>
+        <article class="step"><span>02</span><div class="step-icon">🗑️</div><h3>Clasifica</h3><p>Escoge uno de los cuatro contenedores.</p></article>
+        <article class="step"><span>03</span><div class="step-icon">⭐</div><h3>Aprende y suma</h3><p>Recibe una explicación y acumula puntos.</p></article>
+      </div>
+    </section>
+
+    <section class="section learn" id="aprende">
+      <div class="section-heading"><p class="eyebrow">CÓDIGO DE COLORES</p><h2>Conoce los 4 contenedores</h2><p>Para residuos del ámbito municipal en Perú, la NTP 900.058:2019 identifica estos cuatro grupos.</p></div>
+      <div class="bins">
+        <article class="bin-card"><div class="bin-color green">♻</div><div><h3>Verde · Aprovechables</h3><p>Papel, cartón, vidrio, plástico, latas y otros materiales que pueden aprovecharse.</p><small>Tip: entrégalos limpios y secos.</small></div></article>
+        <article class="bin-card"><div class="bin-color black">▤</div><div><h3>Negro · No aprovechables</h3><p>Papel higiénico usado, pañales, paños húmedos, papel encerado o metalizado y cerámicos.</p><small>Van a disposición final adecuada.</small></div></article>
+        <article class="bin-card"><div class="bin-color brown">🍂</div><div><h3>Marrón · Orgánicos</h3><p>Cáscaras, restos de comida, hojas secas y restos de poda.</p><small>Pueden aprovecharse mediante compostaje.</small></div></article>
+        <article class="bin-card"><div class="bin-color red">⚠</div><div><h3>Rojo · Peligrosos</h3><p>Pilas, baterías, focos/lámparas y medicinas vencidas.</p><small>Mantenlos separados y busca un punto de acopio adecuado.</small></div></article>
+      </div>
+      <p class="note">Importante: sigue también las indicaciones de tu municipalidad o del programa de segregación de tu localidad. Los residuos peligrosos requieren manejo diferenciado.</p>
+    </section>
+
+    <section class="game-section" id="juego">
+      <div class="game-wrap">
+        <div class="game-heading"><p class="eyebrow">¡ES TU TURNO!</p><h2>Reto de clasificación</h2><p>Responde los 12 desafíos y consigue la mayor puntuación.</p></div>
+        <div class="game-panel" id="gamePanel">
+          <div class="game-top"><span id="questionCount">Reto 1 de 12</span><span class="score">⭐ <b id="score">0</b> puntos</span></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <div class="challenge">
+            <div class="waste-emoji" id="wasteEmoji">🧴</div>
+            <p class="mini-label">¿EN QUÉ CONTENEDOR VA?</p>
+            <h3 id="wasteName">Botella de plástico vacía</h3>
+            <p class="hint" id="wasteHint">Piensa si este material puede aprovecharse.</p>
+          </div>
+          <div class="answers" id="answers">
+            <button class="answer green-answer" data-bin="aprovechables"><span>🟢</span><b>Verde</b><small>Aprovechables</small></button>
+            <button class="answer black-answer" data-bin="no-aprovechables"><span>⚫</span><b>Negro</b><small>No aprovechables</small></button>
+            <button class="answer brown-answer" data-bin="organicos"><span>🟤</span><b>Marrón</b><small>Orgánicos</small></button>
+            <button class="answer red-answer" data-bin="peligrosos"><span>🔴</span><b>Rojo</b><small>Peligrosos</small></button>
+          </div>
+          <div class="feedback" id="feedback" aria-live="polite">Selecciona una opción para responder.</div>
+          <button class="next-button" id="nextButton" disabled>Siguiente reto →</button>
+        </div>
+        <div class="result-panel hidden" id="resultPanel" aria-live="polite">
+          <div class="result-icon">🏆</div><p class="eyebrow">RETO COMPLETADO</p><h3 id="resultTitle">¡Buen trabajo!</h3><p id="resultMessage"></p><div class="final-score"><strong id="finalScore">0</strong><span>puntos de 120</span></div><p id="bestScoreText"></p><button class="primary-button" id="restartButton">Volver a jugar ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tips">
+      <div class="tips-copy"><p class="eyebrow">PEQUEÑAS ACCIONES, GRAN CAMBIO</p><h2>Tu compromiso hace la diferencia</h2><p>Antes de botar algo, pregúntate: ¿puedo evitarlo, reutilizarlo o separarlo para aprovecharlo?</p><ul><li>♻ Usa una botella reutilizable.</li><li>🧼 Enjuaga y seca los envases aprovechables.</li><li>🛍️ Lleva una bolsa reutilizable al mercado.</li><li>🤝 Comparte lo aprendido con tu familia.</li></ul></div>
+      <div class="tips-art">🌎<span>¡Cada residuo<br>en su lugar!</span></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#inicio"><span class="brand-icon">♻</span> EcoReto <b>Perú</b></a><p>Aprender a separar también es cuidar nuestro hogar.</p><small>Proyecto educativo · Fuentes en el informe y README.</small></footer>
+  <script src="js/juego.js"></script>
+</body>
+</html>
